@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "buildCommand": "node scripts/build.js",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/admin",
+      "destination": "/pages/login.html"
+    },
+    {
+      "source": "/",
+      "destination": "/public-menu/menu.html"
+    }
+  ]
+}

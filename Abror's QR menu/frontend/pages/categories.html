@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Kategoriya Boshqaruvi - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top"></div>
+
+      <section class="grid two">
+        <form id="catForm" class="card form">
+          <h2 id="categoryFormTitle">Kategoriya qo‘shish</h2>
+          <label>Restoran tanlang</label>
+          <select id="restaurantSelect" name="restaurant_id" required>
+            <option value="">Restoran tanlang...</option>
+          </select>
+          <label>Kategoriya nomi</label>
+          <input name="name" placeholder="Masalan: Fast Food" required>
+          <label>Tavsif</label>
+          <textarea name="description" placeholder="Kategoriya haqida qisqacha"></textarea>
+          <label>Tartib raqami</label>
+          <input name="order_index" type="number" placeholder="0" value="0" min="0">
+          <label>Kategoriya rasmi</label>
+          <input name="image" type="file" accept="image/*">
+          <button type="submit" class="btn">Kategoriya qo‘shish</button>
+        <button type="button" id="cancelCategoryEdit" class="btn secondary hidden" onclick="resetCategoryForm()">Bekor qilish</button></form>
+
+        <div class="card">
+          <h2>Kategoriyalar</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nomi</th>
+                  <th>Tartib</th>
+                  <th>Status</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="catRows">
+                <tr>
+                  <td colspan="4" class="muted" style="text-align:center;padding:18px;">Yuklanmoqda...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/categories.js"></script>
+</body>
+</html>

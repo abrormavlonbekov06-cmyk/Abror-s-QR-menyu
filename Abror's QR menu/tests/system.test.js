@@ -1,0 +1,50 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('fs'),os=require('os'),path=require('path'),bcrypt=require('bcryptjs');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qr-menu-test-'));
+process.env.DB_FILE=path.join(dir,'db.json');process.env.DATABASE_URL='';
+process.env.JWT_SECRET='test-access-secret-at-least-32-characters';process.env.JWT_REFRESH_SECRET='test-refresh-secret-at-least-32-characters';
+const app=require('../backend/server');
+test('Guest menu, owner CRUD, assigned admin isolation, password change and session revocation',async()=>{
+ fs.writeFileSync(process.env.DB_FILE,JSON.stringify({users:[{id:'owner',email:'owner@test.uz',password:await bcrypt.hash('Owner7777',4),role:'superadmin',is_active:true}],restaurants:[],categories:[],menuItems:[]}));
+ const server=app.listen(0);await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
+ async function call(url,method='GET',body,token){const res=await fetch(base+url,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined,redirect:'manual'});const data=await res.json().catch(()=>null);return {status:res.status,data:data?.data,error:data,location:res.headers.get('location')};}
+ try{
+  assert.equal((await call('/')).location,'/public-menu/menu.html');
+  assert.equal((await call('/api/admins')).status,401);
+  assert.equal((await call('/api/auth/login','POST',{email:'owner@test.uz',password:'wrong'})).status,400);
+  const owner=(await call('/api/auth/login','POST',{email:'owner@test.uz',password:'Owner7777'})).data.token;
+  const admin=(await call('/api/admins','POST',{full_name:'Test Admin',email:'admin@test.uz',password:'Admin7777'},owner)).data;
+  assert.equal(admin.role,'admin');assert.equal(admin.password,undefined);
+  const restaurant=(await call('/api/restaurants','POST',{name:'Test Cafe',address:'Tashkent',admin_id:admin.id},owner)).data;
+  const other=(await call('/api/restaurants','POST',{name:'Other',address:'Tashkent'},owner)).data;
+  let session=(await call('/api/auth/login','POST',{email:'admin@test.uz',password:'Admin7777'})).data;
+  assert.equal((await call('/api/restaurants','GET',null,session.token)).status,403);
+  assert.equal((await call('/api/auth/change-password','PUT',{oldPassword:'Admin7777',newPassword:'NewAdmin7777'},session.token)).status,200);
+  assert.equal((await call('/api/auth/me','GET',null,session.token)).status,401);
+  session=(await call('/api/auth/login','POST',{email:'admin@test.uz',password:'NewAdmin7777'})).data;
+  assert.equal((await call('/api/admins','GET',null,session.token)).status,403);
+  assert.equal((await call('/api/restaurants/'+other.id,'PUT',{name:'Hacked'},session.token)).status,403);
+  assert.equal((await call('/api/restaurants','GET',null,session.token)).data.length,1);
+  const cat=(await call('/api/restaurants/'+restaurant.id+'/categories','POST',{name:'Meals'},session.token)).data;
+  let item=(await call('/api/categories/'+cat.id+'/items','POST',{name:'Osh',price:35000},session.token)).data;
+  assert.equal((await call('/api/public/menu/'+restaurant.id)).data.categories[0].items.length,1);
+  assert.equal((await call('/api/categories/'+cat.id+'/items/'+item.id,'PUT',{price:40000},owner)).data.price,40000);
+  assert.equal((await call('/api/categories/'+cat.id+'/items/'+item.id+'/toggle','PATCH',null,owner)).status,200);
+  assert.equal((await call('/api/public/menu/'+restaurant.id)).data.categories[0].items.length,0);
+  const qr=await call('/api/restaurants/'+restaurant.id+'/qr','POST',{base_url:'https://demo.example.com'},owner);
+  assert.equal(qr.status,200);assert.match(qr.data.qr_url,/^data:image\/png;base64,/);assert.match(qr.data.menu_url,/https:\/\/demo.example.com\/public-menu/);
+  assert.equal((await call('/api/restaurants/'+restaurant.id+'/qr','POST',{base_url:'javascript:alert(1)'},owner)).status,400);
+  const fd=new FormData();fd.set('name','Photo dish');fd.set('price','123');fd.set('image',new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64')],{type:'image/png'}),'test.png');
+  const uploaded=await fetch(base+'/api/categories/'+cat.id+'/items',{method:'POST',headers:{Authorization:'Bearer '+owner},body:fd}).then(r=>r.json());assert.match(uploaded.data.image_url,/^data:image\/png/);
+  const rotated=(await call('/api/auth/refresh','POST',{refreshToken:session.refreshToken})).data;assert.notEqual(rotated.refreshToken,session.refreshToken);
+  assert.equal((await call('/api/auth/refresh','POST',{refreshToken:session.refreshToken})).status,401);
+  assert.equal((await call('/api/admins/'+admin.id+'/toggle','PATCH',null,owner)).status,200);
+  assert.equal((await call('/api/auth/me','GET',null,rotated.token)).status,401);
+  await call('/api/admins/'+admin.id+'/toggle','PATCH',null,owner);
+  assert.equal((await call('/api/auth/me','GET',null,rotated.token)).status,401);
+  assert.equal((await call('/api/categories/'+cat.id+'/items/'+item.id,'DELETE',null,owner)).status,200);
+  assert.equal((await call('/api/auth/logout','POST',null,owner)).status,200);
+  assert.equal((await call('/api/auth/me','GET',null,owner)).status,401);
+ }finally{server.closeAllConnections();await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
+});

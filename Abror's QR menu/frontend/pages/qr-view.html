@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>QR Ko‘rish - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top qr-topbar"></div>
+
+      <section class="qr-hero-card">
+        <div>
+          <span class="eyebrow">QR Menu</span>
+          <h2>Restoran uchun QR kod yarating</h2>
+          <p class="muted">
+            Telefon skaner qilganda menyu to‘g‘ridan-to‘g‘ri ochiladi. Mehmonlarga login yoki parol kerak emas.
+          </p>
+        </div>
+        <div class="qr-status" id="networkStatus">Server tekshirilmoqda...</div>
+      </section>
+
+      <section class="grid two qr-grid">
+        <div class="card form qr-create-card">
+          <h2>QR Kod yaratish</h2>
+          <label>Restoran tanlang</label>
+          <select id="restaurantSelect"></select>
+          <details><summary>Boshqa sayt manzilini kiritish (ixtiyoriy)</summary><label>Sayt manzili</label>
+          <input id="manualBaseUrl" placeholder="Masalan: http://192.168.1.10:5000">
+          <p class="muted small">Odatda bu maydonni to‘ldirish shart emas.</p></details>
+          <button class="btn big" type="button" onclick="generateQR()">▦ QR Kod yaratish</button>
+        </div>
+
+        <div class="card qr-result-card" id="qrBox">
+          <h2>QR natija</h2>
+          <p class="muted">Restoran tanlab "QR Kod yaratish" tugmasini bosing.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/qr-view.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Restoran menyusi</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/menu-public.css">
+</head>
+<body>
+  <header id="hero" class="public-hero">
+    <div class="public-top">
+      <div class="public-brand">
+        <img id="logo" src="/assets/img/logo.webp" alt="Logo" width="86" height="86" onerror="this.src='/assets/img/logo.png'">
+        <div>
+          <h2 id="rName">QR Menu</h2>
+          <p id="rHours">09:00 - 23:00</p>
+        </div>
+      </div>
+      <button class="btn secondary theme" type="button">Ko‘rinish</button>
+    </div>
+    <div class="public-title">
+      <h1 id="title">Restoran menyusi</h1>
+      <p id="desc">Taomlarni kategoriyalar bo‘yicha ko‘ring.</p>
+    </div>
+  </header>
+
+  <main class="public-main">
+    <section class="info">
+      <div class="card">
+        <b>📍 Manzil</b>
+        <p id="addr" class="muted"></p>
+      </div>
+      <div class="card">
+        <b>📞 Telefon</b>
+        <p id="phone" class="muted"></p>
+      </div>
+      <div class="card">
+        <b>🕒 Ish vaqti</b>
+        <p id="hours" class="muted"></p>
+      </div>
+      <div class="card">
+        <b>🔥 Mashhur</b>
+        <p id="popularCount" class="muted"></p>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <input id="searchInput" placeholder="Taom qidirish..." style="margin-bottom:10px" autocomplete="off">
+      <div id="tabs" class="tabs"></div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">Menyu</span>
+          <h2 id="catTitle">Taomlar</h2>
+        </div>
+      </div>
+      <div id="menuGrid" class="menu-grid">
+        <p class="muted">Yuklanmoqda...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <img src="/assets/img/logo.webp" class="footer-logo-img" alt="Logo" width="55" height="55" onerror="this.src='/assets/img/logo.png'">
+        <h2 id="fName">QR Menu</h2>
+        <p>Sifatli taomlar, yoqimli muhit va tezkor xizmat.</p>
+      </div>
+      <div>
+        <h3>Aloqa</h3>
+        <p id="fAddr"></p>
+        <p id="fPhone"></p>
+      </div>
+      <div>
+        <h3>Ish vaqti</h3>
+        <p id="fHours"></p>
+        <p>Naqd va karta orqali to‘lov</p>
+      </div>
+    </div>
+    <div class="copy">© 2026 QR Menyu</div>
+  </footer>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/public-menu.js"></script>
+</body>
+</html>

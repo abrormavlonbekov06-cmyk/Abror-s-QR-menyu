@@ -1,0 +1,50 @@
+{
+  "users": [],
+  "restaurants": [
+    {
+      "id": "r-demo",
+      "admin_id": "u-admin",
+      "name": "Demo Restoran",
+      "description": "Sifatli taomlar, yoqimli muhit va tezkor xizmat.",
+      "address": "Toshkent shahri",
+      "phone": "+998 90 000 00 00",
+      "logo_url": "/assets/img/logo.png",
+      "cover_url": "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1800&auto=format&fit=crop",
+      "instagram": "https://instagram.com/",
+      "telegram": "https://t.me/",
+      "website": "",
+      "working_hours": "09:00 - 23:00",
+      "is_active": true,
+      "qr_code_url": "",
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "c-demo-1",
+      "restaurant_id": "r-demo",
+      "name": "Taomlar",
+      "description": "Asosiy taomlar",
+      "image_url": "",
+      "order_index": 1,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": "m-demo-1",
+      "category_id": "c-demo-1",
+      "name": "Osh",
+      "description": "Milliy taom",
+      "image_url": "",
+      "price": 35000,
+      "weight": "350g",
+      "calories": "600 kcal",
+      "is_available": true,
+      "is_popular": true,
+      "order_index": 1,
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}

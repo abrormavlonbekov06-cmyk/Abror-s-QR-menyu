@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Restoran Boshqaruvi - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top"></div>
+
+      <section class="grid two">
+        <form id="restaurantForm" class="card form">
+          <h2 id="restaurantFormTitle">Restoran qo‘shish</h2><div id="adminAssignment" class="hidden"><label for="adminSelect">Mas’ul admin</label><select name="admin_id" id="adminSelect"></select></div>
+          <input name="name" placeholder="Restoran nomi" required>
+          <textarea name="description" placeholder="Tavsif"></textarea>
+          <input name="address" placeholder="Manzil" required>
+          <input name="phone" placeholder="Telefon raqami">
+          <input name="working_hours" placeholder="Ish vaqti: 09:00 - 23:00">
+          <input name="instagram" placeholder="Instagram havolasi (https://...)">
+          <input name="telegram" placeholder="Telegram havolasi (https://...)">
+          <input name="website" placeholder="Veb-sayt havolasi (https://...)">
+          <label>Logo rasmi</label>
+          <input name="logo" type="file" accept="image/*">
+          <label>Muqova rasmi</label>
+          <input name="cover" type="file" accept="image/*">
+          <button class="btn" type="submit">Restoran qo‘shish</button>
+        <button type="button" id="cancelRestaurantEdit" class="btn secondary hidden" onclick="resetRestaurantForm()">Bekor qilish</button></form>
+
+        <div>
+          <div id="restaurantGrid" class="restaurant-grid">
+            <p class="muted">Yuklanmoqda...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/restaurants.js"></script>
+</body>
+</html>

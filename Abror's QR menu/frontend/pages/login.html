@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <img src="/assets/img/logo.webp" class="logo" alt="Logo" width="94" height="94" onerror="this.src='/assets/img/logo.png'">
+    <h1>Admin sifatida kirish</h1>
+    <p id="loginSubtitle">Bu bo‘lim faqat administratorlar uchun. Menyuni ko‘rish uchun kirish shart emas.</p>
+
+    <form id="loginForm" class="form">
+      <label>Email manzil</label><input name="email" type="email" placeholder="Email manzil" autocomplete="email" required>
+      <label>Parol</label><input name="password" type="password" placeholder="Parol" autocomplete="current-password" required>
+      <button class="btn" type="submit" id="loginBtn">Kirish</button>
+    </form>
+
+    <a class="btn secondary" style="margin-top:16px;width:100%" href="/">Menyuga qaytish</a>
+    <form id="changePasswordForm" class="form" style="display:none; margin-top: 15px;">
+      <p style="color:#f59e0b; font-weight: bold; margin-bottom: 8px;">⚠️ Birinchi kirish: Yangi parol o'rnating</p>
+      <input name="newPassword" type="password" placeholder="Yangi parol (kamida 8 belgi, harf va raqam)" autocomplete="new-password" required>
+      <input name="confirmPassword" type="password" placeholder="Yangi parolni tasdiqlang" autocomplete="new-password" required>
+      <button class="btn ok" type="submit" id="changePwBtn">Parolni saqlash va kirish</button>
+    </form>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

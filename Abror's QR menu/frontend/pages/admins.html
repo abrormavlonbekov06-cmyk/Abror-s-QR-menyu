@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Boshqaruvi - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top"></div>
+
+      <section class="grid two">
+        <form id="adminForm" class="card form">
+          <h2 id="adminFormTitle">Admin qo‘shish</h2>
+          <input name="full_name" placeholder="To‘liq ism" required>
+          <input name="email" type="email" placeholder="Email" required autocomplete="email">
+          <input name="password" type="password" placeholder="Parol (kamida 8 belgi, harf+raqam)" autocomplete="new-password" minlength="8" required>
+          <button class="btn" type="submit">Admin yaratish</button>
+        <button type="button" id="cancelAdminEdit" class="btn secondary hidden" onclick="resetAdminForm()">Bekor qilish</button></form>
+
+        <div class="card">
+          <h2>Adminlar ro‘yxati</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Ism</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="adminRows">
+                <tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">Yuklanmoqda...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admins.js"></script>
+</body>
+</html>

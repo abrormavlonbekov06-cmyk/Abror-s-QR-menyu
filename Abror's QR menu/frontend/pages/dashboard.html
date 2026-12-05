@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Bosh sahifa - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top"></div>
+      
+      <section class="stats">
+        <div class="card stat">
+          <h3 id="sRestaurants">0</h3>
+          <p>Restoranlar</p>
+        </div>
+        <div class="card stat">
+          <h3 id="sCategories">0</h3>
+          <p>Kategoriyalar</p>
+        </div>
+        <div class="card stat">
+          <h3 id="sItems">0</h3>
+          <p>Taomlar</p>
+        </div>
+        <div class="card stat">
+          <h3 id="sPopular">0</h3>
+          <p>Mashhur</p>
+        </div>
+      </section>
+
+      <section class="grid two" style="margin-bottom:22px;">
+        <div class="card">
+          <h2>Menyuni 4 bosqichda tayyorlang</h2>
+          <p class="muted" style="margin-top:10px">
+            Har bir bosqichni ketma-ket bajaring. Saqlangan o‘zgarishlar mehmonlar menyusida darhol ko‘rinadi.
+          </p>
+          <div class="actions" style="margin-top:18px">
+            <a class="setup-step" href="/pages/restaurants.html"><b>1. Restoran</b><span>Nom, manzil va aloqa ma’lumotlari</span></a><a class="setup-step" href="/pages/categories.html"><b>2. Kategoriyalar</b><span>Taomlar uchun guruhlar yarating</span></a><a class="setup-step" href="/pages/menu-items.html"><b>3. Taomlar</b><span>Rasm, tavsif va narx qo‘shing</span></a>
+            <a class="setup-step" href="/pages/qr-view.html"><b>4. QR kod</b><span>Yuklab oling va mehmonlarga taqdim eting</span></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>So‘nggi qo‘shilgan taomlar</h2>
+          <div id="recentItemsList" style="display:grid;gap:10px;margin-top:14px;">
+            <p class="muted">Yuklanmoqda...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

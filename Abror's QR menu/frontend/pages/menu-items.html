@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Taomlar Boshqaruvi - QR Menu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <div class="top"></div>
+
+      <section class="menu-page-grid">
+        <form id="itemForm" class="card form menu-form-card">
+          <h2 id="formTitle">Yangi Taom Qo‘shish</h2>
+          <label>Kategoriya tanlang</label>
+          <select id="categorySelect" name="category_id" required>
+            <option value="">Kategoriya tanlang...</option>
+          </select>
+          <label>Taom nomi</label>
+          <input name="name" placeholder="Masalan: Lavash" required>
+          <label>Narxi (so‘m)</label>
+          <input name="price" type="number" placeholder="25000" min="0" required>
+          <label>Tavsif</label>
+          <textarea name="description" placeholder="Taom haqida qisqacha"></textarea>
+          <div class="form-row">
+            <div>
+              <label>Vazni</label>
+              <input name="weight" placeholder="350g">
+            </div>
+            <div>
+              <label>Kaloriya</label>
+              <input name="calories" placeholder="450 kcal">
+            </div>
+          </div>
+          <label>Tartib raqami</label>
+          <input name="order_index" type="number" value="0" min="0">
+          <label class="check">
+            <input type="checkbox" name="is_popular">
+            <span>🔥 Mashhur taom</span>
+          </label>
+          <label>Taom rasmi</label>
+          <input name="image" type="file" accept="image/*">
+          <button type="submit" class="btn">Saqlash</button>
+          <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="btn secondary hidden">Bekor qilish</button>
+        </form>
+
+        <div class="card menu-list-card">
+          <div class="section-title">
+            <div>
+              <h2>Taomlar ro‘yxati</h2>
+              <p>Tanlangan kategoriyadagi taomlar</p>
+            </div>
+          </div>
+          <div id="itemsList" class="admin-menu-grid">
+            <p class="muted">Yuklanmoqda...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/menus.js"></script>
+</body>
+</html>
